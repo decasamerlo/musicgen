@@ -1,0 +1,17 @@
+# Notes, drafts, logs and evidence that stay on this machine
+/.scratch/
+
+# The generation engine (a clone of acestep.cpp and its build) and its model weights
+/engine/
+/models/
+
+# Generated audio, covers and videos
+/out/
+*.wav
+*.mp3
+*.flac
+*.mp4
+*.mkv
+
+# Local settings and credentials
+.env
