@@ -16,3 +16,16 @@ scripts/setup-engine.sh
 ```
 
 It clones acestep.cpp at a pinned commit into `engine/`, builds it for CPU, and downloads its four models (about 4.4 GB, pinned to one revision and checked against their SHA-256) into `models/`. It needs git, curl, a C++ compiler and cmake; `uv tool install cmake` installs cmake without sudo. Rerunning it skips what is already done.
+
+## What works so far
+
+From test clips of 30 seconds to 3 minutes, on a laptop with a Ryzen 5 7535U and no dedicated GPU:
+
+- **Speed:** generating takes about 4 to 6 times the track's length; a 3-minute track took 13.5 minutes. A 1-hour volume should then take 4.5 to 6 hours, an overnight run (an estimate: no track longer than 3 minutes has been measured).
+- **Keep the planner on.** Without `ace-lm` (DiT only), the audio sounded unpolished.
+- **Set `use_cot_caption: false`.** By default the planner rewrites the caption, and it turned a dark, slow description into upbeat blues-rock at 115 BPM.
+- **Set the tempo** (about 70 BPM) instead of leaving it to the planner.
+- **Write the vocals ourselves.** The 0.6B planner's lyrics came out unintelligible, so vocals are wordless chants written into the request.
+- **Name models with their `.gguf` suffix** in a request (`acestep-5Hz-lm-0.6B-Q8_0.gguf`). The engine's docs say to leave it out, which fails with "not found in registry".
+
+[docs/feedback.md](docs/feedback.md) keeps the listening feedback that shapes each round of prompts.
