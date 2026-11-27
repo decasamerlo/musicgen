@@ -21,11 +21,13 @@ It clones acestep.cpp at a pinned commit into `engine/`, builds it for CPU, and 
 
 From test clips of 30 seconds to 3 minutes, on a laptop with a Ryzen 5 7535U and no dedicated GPU:
 
-- **Speed:** generating takes about 4 to 6 times the track's length; a 3-minute track took 13.5 minutes. A 1-hour volume should then take 4.5 to 6 hours, an overnight run (an estimate: no track longer than 3 minutes has been measured).
+- **Speed:** generating takes about 4 to 6.5 times the track's length; a 3-minute track took 13.5 minutes. The ratio didn't grow with length: the 3-minute track ran at the same pace per second of audio as a 30-second one. A 1-hour volume should then take 4.5 to 6.5 hours, an overnight run (an estimate: no track longer than 3 minutes has been measured).
+- **Give each track sections.** Clips built from section tags in `lyrics` (`[Intro - drone and slide guitar]`, `[Sax Solo - breathy]`, `[Violin Solo - expressive]`, `[Outro - fade out]`) were liked far more than a 3-minute track from a caption alone, which lacked spark.
+- **Expect a few seconds of silence at the end.** The model can finish the song before the requested duration and pad the rest: round 2's clips ended with 1 to 6 seconds of near-silence. Assembly has to trim it before crossfading.
 - **Keep the planner on.** Without `ace-lm` (DiT only), the audio sounded unpolished.
 - **Set `use_cot_caption: false`.** By default the planner rewrites the caption, and it turned a dark, slow description into upbeat blues-rock at 115 BPM.
 - **Set the tempo** (about 70 BPM) instead of leaving it to the planner.
-- **Write the vocals ourselves.** The 0.6B planner's lyrics came out unintelligible, so vocals are wordless chants written into the request.
+- **Write the vocals ourselves.** The 0.6B planner's lyrics came out unintelligible, so vocals are wordless, written into the request. Short lines like `Ohh... ohh... ohh...` under a `[Chant]` tag couldn't be heard at all.
 - **Name models with their `.gguf` suffix** in a request (`acestep-5Hz-lm-0.6B-Q8_0.gguf`). The engine's docs say to leave it out, which fails with "not found in registry".
 
 [docs/feedback.md](docs/feedback.md) keeps the listening feedback that shapes each round of prompts.
