@@ -1,6 +1,6 @@
 # Listening feedback
 
-What the listener thought of each round of generated clips, and what it changed in the next round's prompts.
+What the listener thought of rounds 1 to 3, and what it changed in the next round's prompts. Later rounds keep their notes in `rounds/NN/notes.md`.
 
 ## Round 1 (generated 2026-11-26)
 
@@ -41,3 +41,24 @@ What changes for round 3 (all 90 s, built on d):
 - One clip with more cymbals and sax, one with banjo and flute in place of the cymbals, one with a high-strung acoustic guitar in place of the cymbals.
 - The cymbals-and-sax request again with other seeds, to hear how much two tracks from one request differ.
 - Both seeds set: `seed` for the generator and `lm_seed` for the planner. The engine reads `lm_seed` although its docs say the planner's seed is always random; whether that makes a clip repeatable is still to be checked.
+
+## Round 3 (generated 2026-11-27)
+
+Every clip was 90 s and built on round 2's d. A deep, weathered male voice hummed and moaned without words in two verses, in lines of 8 to 9 syllables, and both seeds were set. The sections asked for, in order: intro, hummed verse, a solo (sax, flute or slide guitar), moaning verse, violin solo, outro.
+
+| Clip | Settings | What the listener heard | Feedback |
+|---|---|---|---|
+| a | More cymbals, sax solo | Male humming from the start, a violin solo to 0:51, a female voice humming to 1:21, a fast guitar run to the end | Feels very good, and the humming can be heard clearly now. Looped with small variations, it would work. The intro didn't feel like an intro: it went straight into the music. The guitar-run ending felt very nice. |
+| b | Banjo in place of the cymbals, flute solo | Intro, male humming to 0:25, violin to 0:40, another male humming to 0:55, then a synthetic sound fading in and out over acoustic guitar chords to the end | The intro, the humming and the violin felt very nice. The synthetic sound is probably the flute: not what was imagined, but not entirely bad. The fading in and out mid-song is weird (undecided). The acoustic guitar chords in the back were great: keep them in some parts. |
+| c | High-strung acoustic guitar in place of the cymbals, slide guitar solo | Intro to 0:20, humming to 0:47, violin solo to 1:02, another humming to 1:27, then silence | The quiet first 6 s took too long; 2 s would do. After that the intro felt very good, and the humming and the violin were great. The fast finish was a nice touch, worth using sometimes, but the silence right after it cut the last note in the middle. No guitar anywhere: only drums, cymbals, humming and violin. The same voice hummed both verses with small changes in the notes, which felt very good. Try some tracks with one voice throughout, some with a male and a female voice in turns, and one with both singing in the same section. |
+| d | a's request with both seeds 7 | (no timeline) | Quite different from a. A bit unpolished, but a very good melody. The fade-out is way too fast and cut the last note. At 1:07–1:09 the voice rises to a scream ("aaaAAAaaahhh") that sounded like a violin: very cool, more of that. |
+
+What the round showed:
+
+- The model treats the sections as suggestions. In a, b and c the violin came right after the first verse, in the slot asked for the other solo, and the sax, flute and slide guitar solos didn't appear (unless b's synthetic sound was the flute). It also gave a's second verse a female voice unasked.
+- The section times in round 3's report assumed the order asked, so their labels were wrong. Where the listener named a change, a cut detected in the audio fell within 2 s of it (a: 0:51, 1:21; b: 0:13, 0:23, 0:54; c: 0:20, 0:47, 1:02), except b's at 0:40, which it missed. It also cut at points the listener didn't name. From round 4 on, `scripts/round.py` lists those cuts without labels, for the listener to fill in.
+- Changing only the seeds gives a clearly different track (a and d).
+- `lm_seed` makes the planner repeatable: rerunning a's planner with the same seeds gave identical output.
+- A cut into silence (c, d) clips the last note; a fade (a, b) doesn't. Silence can also fall mid-track: b went silent for 4 s at 1:07–1:11 and came back.
+
+From round 4 on, each round lives in `rounds/NN/`: `round.toml` holds what was asked and why, and `notes.md` the listening notes, one section per clip.
