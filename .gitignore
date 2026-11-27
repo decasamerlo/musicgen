@@ -15,3 +15,6 @@
 
 # Local settings and credentials
 .env
+
+# Python bytecode
+__pycache__/

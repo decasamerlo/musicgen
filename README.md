@@ -31,4 +31,16 @@ From test clips of 30 seconds to 3 minutes, on a laptop with a Ryzen 5 7535U and
 - **Set both seeds**: `seed` for the generator and `lm_seed` for the planner. The engine's docs say the planner's seed is always random, but it reads `lm_seed`: rerunning a planner with the same seeds gave identical output (whether the generator repeats too is untested). Changing only the seeds gives a clearly different track.
 - **Name models with their `.gguf` suffix** in a request (`acestep-5Hz-lm-0.6B-Q8_0.gguf`). The engine's docs say to leave it out, which fails with "not found in registry".
 
-[docs/feedback.md](docs/feedback.md) keeps the listening feedback that shapes each round of prompts.
+## Running a round
+
+A round is a few short test clips, generated to hear what a change in the prompts does. Each lives in a folder in `rounds/`, with a `round.toml` that lists the clips and what each one tests:
+
+```bash
+scripts/round.py generate rounds/04
+```
+
+It runs the planner and the generator for each clip in turn, 6 to 8 minutes per 90-second clip. The audio goes to `out/rounds/04/`, and the requests, logs and timings to `out/rounds/04/work/`. As each clip finishes, a section for it is added to `rounds/04/notes.md`, ready for listening notes. The section lists the points where the sound changes, so the listener can write what plays in each stretch, and flags a quiet start, a silent gap, or an ending that cuts into silence. A rerun skips the clips already generated. The script runs through [uv](https://docs.astral.sh/uv/), which provides the Python 3.11 or later and the numpy it needs.
+
+`scripts/round.py analyse <clip.wav>` prints the same for any clip.
+
+Rounds 1 to 3 came before the script: [docs/feedback.md](docs/feedback.md) keeps their feedback and what each round taught.
