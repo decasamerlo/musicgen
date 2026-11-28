@@ -53,7 +53,7 @@ so write what you hear):
 
 Rating (1–5): not given
 
-Notes: Bad. The voice sounds unpolished, and there are many moments of silence. (The audio has no stretch below −45 dBFS before the ending, even at 0.1 s resolution, so these may be gaps in the music rather than silence in the signal; times to be found.)
+Notes: Bad. The voice sounds unpolished, and there are many moments where the volume drops way down for a short time, scattered around, though the music never stops completely. (A count of short drops in loudness doesn't single b out: round 3's a, the favorite, has more of them, so the detector can't flag what was heard here.)
 
 ## c-wail
 

@@ -1,0 +1,94 @@
+# Round 5. Generate with: scripts/round.py generate rounds/05
+# Needs the larger models: scripts/setup-engine.sh --large
+#
+# From round 4's notes: three clips of four sounded unpolished, and round 3's clip a is
+# still the best. This round asks whether larger models polish it. Clips a to c take
+# round 3 a's request (the defaults below) and change one model or both, so each can be
+# set against round 3's a:
+#
+#                       generator: turbo       generator: XL turbo
+#   planner 0.6B        round 3's a            a (same plan as round 3's a)
+#   planner 1.7B        b (a new plan)         c (b's plan)
+#
+# Clip d tests the real track length, 3 minutes, with both larger models and the ending
+# round 4's d was liked for.
+
+title = "Round 5"
+
+[defaults]
+bpm = 70
+duration = 90
+vocal_language = "en"
+seed = 42
+lm_seed = 42
+caption = "Dark, slow blues with a deep, weathered male vocal humming and moaning without words. Raw resonator slide guitar with expressive bends over a low atmospheric drone, upright bass, soft brushed drums with a shimmering ride cymbal and splashy cymbals, breathy tenor saxophone, a lone violin appearing only in its solo, distant reverb, smoky late-night mood, brooding and cinematic, spacious"
+lyrics = """
+[Intro - drone and slide guitar]
+
+[Verse 1 - hummed]
+Mmm hmm mmm, mmm hmm mmm
+Oh oh oh, mmm hmm mmm
+Mmm hmm mmm, mmm hmm mmm
+Oh oh oh, oh oh oh
+
+[Sax Solo - breathy]
+
+[Verse 2 - moaning]
+Ooh ooh ooh, ooh ooh ooh
+Aah aah aah, mmm hmm mmm
+Ooh ooh ooh, ooh ooh ooh
+Aah aah aah, oh oh oh
+
+[Violin Solo - expressive]
+
+[Outro - fade out]"""
+
+[[clips]]
+name = "a-xl-generator"
+tests = "Round 3's a with the same plan, rendered by the XL generator. Next to round 3's a: is it more polished?"
+synth_model = "acestep-v15-xl-turbo-Q8_0.gguf"
+
+[[clips]]
+name = "b-1-7b-planner"
+tests = "Round 3 a's request composed by the 1.7B planner and rendered by the usual generator: a new track. Are the voices and the arrangement better than round 3's?"
+lm_model = "acestep-5Hz-lm-1.7B-Q8_0.gguf"
+
+[[clips]]
+name = "c-1-7b-planner-xl-generator"
+tests = "b's plan rendered by the XL generator. Next to b, it shows what the generator alone changes."
+lm_model = "acestep-5Hz-lm-1.7B-Q8_0.gguf"
+synth_model = "acestep-v15-xl-turbo-Q8_0.gguf"
+
+[[clips]]
+name = "d-3min"
+tests = "A 3-minute track, the real length, with both larger models: does it hold up for 3 minutes, and does it end like round 4's d (fast guitar notes, fading out)?"
+lm_model = "acestep-5Hz-lm-1.7B-Q8_0.gguf"
+synth_model = "acestep-v15-xl-turbo-Q8_0.gguf"
+duration = 180
+caption = "Dark, slow blues with a deep, weathered male vocal humming and moaning without words. Raw resonator slide guitar with expressive bends over a low atmospheric drone, upright bass, soft brushed drums with a shimmering ride cymbal and splashy cymbals, a lone violin appearing only in its solo, distant reverb, smoky late-night mood, brooding and cinematic, spacious"
+lyrics = """
+[Intro - instrumental, slide guitar]
+
+[Verse 1 - hummed]
+Mmm hmm mmm, mmm hmm mmm
+Oh oh oh, mmm hmm mmm
+Mmm hmm mmm, mmm hmm mmm
+Oh oh oh, oh oh oh
+
+[Instrumental - slide guitar and drone]
+
+[Verse 2 - moaning]
+Ooh ooh ooh, ooh ooh ooh
+Aah aah aah, mmm hmm mmm
+Ooh ooh ooh, ooh ooh ooh
+Aah aah aah, oh oh oh
+
+[Violin Solo - expressive]
+
+[Verse 3 - hummed, softer]
+Mmm hmm mmm, oh oh oh
+Mmm hmm mmm, mmm hmm mmm
+Oh oh oh, mmm hmm mmm
+Mmm hmm mmm, oh oh oh
+
+[Outro - fast guitar notes, fading out]"""

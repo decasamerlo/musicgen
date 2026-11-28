@@ -3,7 +3,8 @@
 # engine/, and the four GGUF models it needs in models/. Both are pinned to the versions the
 # first tests ran on, since a newer engine or model can make the same seed sound different.
 #
-# Safe to rerun: each step skips what is already done.
+# Safe to rerun: each step skips what is already done. With --large it also fetches a larger
+# planner (1.7B) and the XL generator, 7.3 GB more, for testing whether they sound better.
 #
 # Needs git, curl, sha256sum, a C++ compiler and cmake (`uv tool install cmake` installs cmake
 # without sudo).
@@ -28,6 +29,19 @@ MODELS=(
 	"bdaf9e292d4470f31c19cafeaca1b74936a114667e3a85e5d33b65247e9908ec 709846656 acestep-5Hz-lm-0.6B-Q8_0.gguf"
 	"288f708a61cfc241013a98a62f98ba331f83fe34d0d3559acdd9b0f6a2f7cd6b 2549528000 acestep-v15-turbo-Q8_0.gguf"
 )
+LARGE_MODELS=(
+	"726f99a82f050b32ebc5c5e36acaa9d7acd06bfe5e579a62b00e0d0d6d0b7ec6 1975837568 acestep-5Hz-lm-1.7B-Q8_0.gguf"
+	"4f1044fb646374fb5730e10f64325766883eb2fc02a643c1b403f2d61f39dc19 5305828736 acestep-v15-xl-turbo-Q8_0.gguf"
+)
+
+case "${1:-}" in
+"") ;;
+--large) MODELS+=("${LARGE_MODELS[@]}") ;;
+*)
+	echo "usage: $0 [--large]" >&2
+	exit 2
+	;;
+esac
 
 for tool in git curl sha256sum c++ cmake; do
 	if ! command -v "$tool" >/dev/null; then
