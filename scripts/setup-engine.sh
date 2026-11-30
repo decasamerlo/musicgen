@@ -5,7 +5,7 @@
 #
 # Safe to rerun: each step skips what is already done. With --large it also fetches a larger
 # planner (1.7B) and the XL generator, 7.3 GB more, which round 5 preferred. With --extra it
-# fetches the 4B planner and the XL SFT generator, 9.8 GB more, which round 6 tests.
+# fetches the 4B planner and the XL SFT generator, 9.8 GB more, which round 7 tests.
 #
 # Needs git, curl, sha256sum, a C++ compiler and cmake (`uv tool install cmake` installs cmake
 # without sudo).

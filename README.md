@@ -15,7 +15,7 @@ Only free tools are used. Scripts, configs and metadata live in this repository;
 scripts/setup-engine.sh
 ```
 
-It clones acestep.cpp at a pinned commit into `engine/`, builds it for CPU, and downloads its four models (about 4.4 GB, pinned to one revision and checked against their SHA-256) into `models/`. It needs git, curl, a C++ compiler and cmake; `uv tool install cmake` installs cmake without sudo. Rerunning it skips what is already done. `scripts/setup-engine.sh --large` also fetches a larger planner (1.7B) and the XL generator, 7.3 GB more, which round 5 preferred (below). `--extra` fetches the 4B planner and the XL SFT generator, 9.8 GB more, which round 6 tests; the flags combine.
+It clones acestep.cpp at a pinned commit into `engine/`, builds it for CPU, and downloads its four models (about 4.4 GB, pinned to one revision and checked against their SHA-256) into `models/`. It needs git, curl, a C++ compiler and cmake; `uv tool install cmake` installs cmake without sudo. Rerunning it skips what is already done. `scripts/setup-engine.sh --large` also fetches a larger planner (1.7B) and the XL generator, 7.3 GB more, which round 5 preferred (below). `--extra` fetches the 4B planner and the XL SFT generator, 9.8 GB more, which round 7 tests; the flags combine.
 
 ## What works so far
 
@@ -29,7 +29,7 @@ From test clips of 30 seconds to 3 minutes, on a laptop with a Ryzen 5 7535U and
 - **Set `use_cot_caption: false`.** By default the planner rewrites the caption, and it turned a dark, slow description into upbeat blues-rock at 115 BPM.
 - **Set the tempo** (about 70 BPM) instead of leaving it to the planner.
 - **Write the vocals ourselves.** The 0.6B planner's lyrics came out unintelligible, so vocals are wordless, written into the request. Short lines like `Ohh... ohh... ohh...` under a `[Chant]` tag couldn't be heard at all; full lines of 8 to 9 syllables (`Mmm hmm mmm, mmm hmm mmm`) under `[Verse 1 - hummed]`, with a "deep, weathered male vocal humming and moaning without words" in the caption, came through clearly.
-- **Set both seeds**: `seed` for the generator and `lm_seed` for the planner. The engine's docs say the planner's seed is always random, but it reads `lm_seed`: rerunning a planner with the same seeds gave identical output (whether the generator repeats too is untested). Changing only the seeds gives a clearly different track.
+- **Set both seeds**: `seed` for the generator and `lm_seed` for the planner. The engine's docs say the planner's seed is always random, but it reads `lm_seed`: rerunning a planner with the same seeds gave identical output (whether the generator repeats too is untested). One run so far broke this: in round 7, the 4B planner composed a different track for a request that three reruns all planned the same way, for no known reason. Changing only the seeds gives a clearly different track.
 - **Name models with their `.gguf` suffix** in a request (`acestep-5Hz-lm-0.6B-Q8_0.gguf`). The engine's docs say to leave it out, which fails with "not found in registry".
 
 ## Running a round

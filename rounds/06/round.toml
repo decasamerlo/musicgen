@@ -1,66 +1,62 @@
 # Round 6. Generate with: scripts/round.py generate rounds/06
-# Needs the models from: scripts/setup-engine.sh --large --extra
 #
-# From round 5's notes: the 1.7B planner and the XL turbo generator sounded better than the
-# smaller ones, and slower generation is fine. This round tries the next step up of each:
-# the 4B planner, the engine's own default, and the XL SFT generator, which runs 50 steps
-# instead of 8 (about 55 min per 90 s clip, against 12). All clips take round 3 a's request
-# (the defaults below), so each can be set against an earlier clip:
-#
-#                       generator: XL turbo     generator: XL SFT
-#   planner 0.6B        round 5's a             b (same plan as round 3's a)
-#   planner 1.7B        round 5's c
-#   planner 4B          a (a new plan)          c (a's plan)
-#
-# The SFT generator takes the engine's settings for SFT models: 50 steps and shift 1.0.
+# A round run from the self-serve guide's template, with its own caption and lyrics. Commit
+# 6003c25 wrote another round over this file; it was rebuilt from the requests its clips sent
+# to the engine (out/rounds/06/work/*/request.json), which it reproduces exactly.
 
 title = "Round 6"
 
 [defaults]
+lm_model = "acestep-5Hz-lm-1.7B-Q8_0.gguf"
+synth_model = "acestep-v15-xl-turbo-Q8_0.gguf"
 bpm = 70
 duration = 90
 vocal_language = "en"
 seed = 42
 lm_seed = 42
-caption = "Dark, slow blues with a deep, weathered male vocal humming and moaning without words. Raw resonator slide guitar with expressive bends over a low atmospheric drone, upright bass, soft brushed drums with a shimmering ride cymbal and splashy cymbals, breathy tenor saxophone, a lone violin appearing only in its solo, distant reverb, smoky late-night mood, brooding and cinematic, spacious"
+caption = "Dark, slow blues with a deep, breathy, weathered male soft whispered singing, female voice as a duet. Raw resonator slide guitar with expressive bends over a low atmospheric drone, upright bass, soft brushed drums with a shimmering ride cymbal and splashy cymbals, a lone violin appearing only in its solo, distant reverb, smoky late-night mood, brooding and cinematic, spacious"
 lyrics = """
-[Intro - drone and slide guitar]
+[Intro - instrumental, slide guitar with drums]
 
-[Verse 1 - hummed]
-Mmm hmm mmm, mmm hmm mmm
+[Verse 1 - whispered male humming and moaning]
+Mmm hmm mmm, aah ah aah
 Oh oh oh, mmm hmm mmm
-Mmm hmm mmm, mmm hmm mmm
-Oh oh oh, oh oh oh
+Mmm hmm mmm, ooh oh ooh
+Oh oh oh, ah aah aahh
 
-[Sax Solo - breathy]
+[Sax solo - slow crescendo]
 
-[Verse 2 - moaning]
-Ooh ooh ooh, ooh ooh ooh
+[Verse 2 - breathy male and female duet]
 Aah aah aah, mmm hmm mmm
-Ooh ooh ooh, ooh ooh ooh
+A river goes down unstopped
 Aah aah aah, oh oh oh
+Like the wind through the night
+Hmm mmm humm, shh ssh sss
+The fire heats all around
+Yee aah yee, ooh ooh oh
+As the madman madness does
+Aouh ouh uh, mmm hmm mmm
 
 [Violin Solo - expressive]
 
-[Outro - fade out]"""
+[Verse 3 - female high notes whispered chanting]
+Aah ahh aah, ihh iih ihh
+Ouh ouu ouh, aah ahh aah
+Aah ahh aah, ihh iih ihh
+Eeh ehh eeh, ouh ouh ohh
+
+[Outro - instrumental, fading out]"""
 
 [[clips]]
-name = "a-4b-planner"
-tests = "Round 3 a's request composed by the 4B planner and rendered by the XL turbo generator: a new track. Next to round 5's c (the 1.7B planner, same generator): is the arrangement better?"
-lm_model = "acestep-5Hz-lm-4B-Q8_0.gguf"
-synth_model = "acestep-v15-xl-turbo-Q8_0.gguf"
+name = "a-reference"
+tests = "The defaults as they are: the reference for this round."
 
 [[clips]]
-name = "b-xl-sft"
-tests = "Round 3's a with the same plan, rendered by the XL SFT generator. Next to round 5's a (XL turbo) and round 3's a (turbo): is it more polished?"
-synth_model = "acestep-v15-xl-sft-Q8_0.gguf"
-inference_steps = 50
-shift = 1.0
+name = "b-new-plan"
+tests = "Same request, another planner seed: a new track from the same recipe."
+lm_seed = 1
 
 [[clips]]
-name = "c-4b-planner-xl-sft"
-tests = "a's plan rendered by the XL SFT generator. Next to a, it shows what the SFT generator changes on the new plan."
-lm_model = "acestep-5Hz-lm-4B-Q8_0.gguf"
-synth_model = "acestep-v15-xl-sft-Q8_0.gguf"
-inference_steps = 50
-shift = 1.0
+name = "c-variation"
+tests = "a's plan with another generator seed: a variation of a."
+seed = 1
