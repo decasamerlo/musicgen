@@ -15,7 +15,7 @@ Only free tools are used. Scripts, configs and metadata live in this repository;
 scripts/setup-engine.sh
 ```
 
-It clones acestep.cpp at a pinned commit into `engine/`, builds it for CPU, and downloads its four models (about 4.4 GB, pinned to one revision and checked against their SHA-256) into `models/`. It needs git, curl, a C++ compiler and cmake; `uv tool install cmake` installs cmake without sudo. Rerunning it skips what is already done. `scripts/setup-engine.sh --large` also fetches a larger planner (1.7B) and the XL generator, 7.3 GB more, which round 5 preferred (below).
+It clones acestep.cpp at a pinned commit into `engine/`, builds it for CPU, and downloads its four models (about 4.4 GB, pinned to one revision and checked against their SHA-256) into `models/`. It needs git, curl, a C++ compiler and cmake; `uv tool install cmake` installs cmake without sudo. Rerunning it skips what is already done. `scripts/setup-engine.sh --large` also fetches a larger planner (1.7B) and the XL generator, 7.3 GB more, which round 5 preferred (below). `--extra` fetches the 4B planner and the XL SFT generator, 9.8 GB more, which round 6 tests; the flags combine.
 
 ## What works so far
 

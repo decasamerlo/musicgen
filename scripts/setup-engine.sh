@@ -4,7 +4,8 @@
 # first tests ran on, since a newer engine or model can make the same seed sound different.
 #
 # Safe to rerun: each step skips what is already done. With --large it also fetches a larger
-# planner (1.7B) and the XL generator, 7.3 GB more, for testing whether they sound better.
+# planner (1.7B) and the XL generator, 7.3 GB more, which round 5 preferred. With --extra it
+# fetches the 4B planner and the XL SFT generator, 9.8 GB more, which round 6 tests.
 #
 # Needs git, curl, sha256sum, a C++ compiler and cmake (`uv tool install cmake` installs cmake
 # without sudo).
@@ -33,15 +34,21 @@ LARGE_MODELS=(
 	"726f99a82f050b32ebc5c5e36acaa9d7acd06bfe5e579a62b00e0d0d6d0b7ec6 1975837568 acestep-5Hz-lm-1.7B-Q8_0.gguf"
 	"4f1044fb646374fb5730e10f64325766883eb2fc02a643c1b403f2d61f39dc19 5305828736 acestep-v15-xl-turbo-Q8_0.gguf"
 )
+EXTRA_MODELS=(
+	"972f91147a167f0c041f1b158d67985a82c0f6a852e68cdf70e46030cf08b1bc 4457323648 acestep-5Hz-lm-4B-Q8_0.gguf"
+	"d7b06fadab214375ef5ebcfa44bf4a10489ea364b119f5b9ecbcd870408bdab9 5305828704 acestep-v15-xl-sft-Q8_0.gguf"
+)
 
-case "${1:-}" in
-"") ;;
---large) MODELS+=("${LARGE_MODELS[@]}") ;;
-*)
-	echo "usage: $0 [--large]" >&2
-	exit 2
-	;;
-esac
+for arg in "$@"; do
+	case "$arg" in
+	--large) MODELS+=("${LARGE_MODELS[@]}") ;;
+	--extra) MODELS+=("${EXTRA_MODELS[@]}") ;;
+	*)
+		echo "usage: $0 [--large] [--extra]" >&2
+		exit 2
+		;;
+	esac
+done
 
 for tool in git curl sha256sum c++ cmake; do
 	if ! command -v "$tool" >/dev/null; then
